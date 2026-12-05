@@ -13,6 +13,7 @@
 - **Ephemeral On-Device OCR:** Scan cards or IDs with `google_mlkit_text_recognition` and `image_picker`; temporary camera files are deleted immediately after processing.
 - **Egyptian National ID (14-Digit) Parser:** Automatically extracts date of birth, century, governorate, and gender from 14-digit Egyptian National IDs.
 - **BIN & Luhn Intelligence:** Detects payment networks from the first 6 BIN digits—including **Meeza (507803–507810)**, Visa, Mastercard, American Express, Discover, JCB, and UnionPay—with Luhn checksum validation and an **Expiry Radar** for upcoming or expired documents.
+- **AES-256 Encrypted Password Vault & Generator (v2.1.0):** Store account credentials in an encrypted Hive vault with categories (Social, Banking, Work, Email, Shopping, Other), favorites, search, copy-with-auto-clear, a cryptographically random **Password Generator** (length 8–32, character class toggles, similar-character exclusion), **Password Strength Analyzer** (entropy & score), and reused/weak password detection.
 - **Bilingual & Material 3:** Full **Arabic (RTL)** and **English (LTR)** support with dark & light Material 3 themes (`#1C242B`, `#E68A1E`, `#5B9AA0`).
 
 ---
