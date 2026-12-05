@@ -52,12 +52,12 @@ jobs:
             -validity 10000 \
             -alias mot3lqat \
             -storepass "$KEYSTORE_PASSWORD" \
-            -keypass "$KEY_PASSWORD" \
+            -keypass "$KEYSTORE_PASSWORD" \
             -dname "CN=Mot3lqat, OU=Mobile, O=Mot3lqat, L=Alexandria, S=Alexandria, C=EG"
 
           cat <<EOF > android/key.properties
           storePassword=$KEYSTORE_PASSWORD
-          keyPassword=$KEY_PASSWORD
+          keyPassword=$KEYSTORE_PASSWORD
           keyAlias=mot3lqat
           storeFile=release-keystore.jks
           EOF
