@@ -14,6 +14,9 @@ import 'features/cards/presentation/cards_screen.dart';
 import 'features/cards/presentation/cards_view_model.dart';
 import 'features/identities/data/identities_repository.dart';
 import 'features/identities/presentation/identities_screen.dart';
+import 'features/passwords/data/passwords_repository.dart';
+import 'features/passwords/presentation/passwords_screen.dart';
+import 'features/passwords/presentation/passwords_view_model.dart';
 import 'features/identities/presentation/identities_view_model.dart';
 import 'features/settings/presentation/settings_screen.dart';
 import 'features/settings/presentation/settings_view_model.dart';
@@ -48,12 +51,18 @@ Future<void> main() async {
     clipboardService: clipboardService,
   );
 
+
+  final passwordsVm = PasswordsViewModel(
+    repository: PasswordsRepository(encryptionService: encryptionService),
+    clipboardService: clipboardService,
+  );
   runApp(Mot3lqatApp(
     settingsVm: settingsVm,
     lockVm: lockVm,
     cardsVm: cardsVm,
     identitiesVm: identitiesVm,
     pinService: pinService,
+    passwordsVm: passwordsVm,
   ));
 }
 
@@ -62,11 +71,13 @@ class Mot3lqatApp extends StatefulWidget {
   final VaultLockViewModel lockVm;
   final CardsViewModel cardsVm;
   final IdentitiesViewModel identitiesVm;
+  final PasswordsViewModel passwordsVm;
   final PinSecurityService pinService;
 
   const Mot3lqatApp({
     super.key,
     required this.settingsVm,
+    required this.passwordsVm,
     required this.lockVm,
     required this.cardsVm,
     required this.identitiesVm,
@@ -96,6 +107,7 @@ class _Mot3lqatAppState extends State<Mot3lqatApp> {
     if (!widget.lockVm.isLocked) {
       widget.cardsVm.loadCards();
       widget.identitiesVm.loadIdentities();
+      widget.passwordsVm.loadPasswords();
     }
   }
 
@@ -113,6 +125,7 @@ class _Mot3lqatAppState extends State<Mot3lqatApp> {
         widget.settingsVm,
         widget.lockVm,
         widget.cardsVm,
+        widget.passwordsVm,
         widget.identitiesVm,
       ]),
       builder: (context, _) {
@@ -148,6 +161,7 @@ class _Mot3lqatAppState extends State<Mot3lqatApp> {
                         children: [
                           CardsScreen(viewModel: widget.cardsVm, ocrService: _ocrService),
                           IdentitiesScreen(viewModel: widget.identitiesVm, ocrService: _ocrService),
+                PasswordsScreen(viewModel: widget.passwordsVm),
                           SettingsScreen(
                             settingsVm: widget.settingsVm,
                             pinService: widget.pinService,
@@ -169,6 +183,11 @@ class _Mot3lqatAppState extends State<Mot3lqatApp> {
                             selectedIcon: const Icon(Icons.badge),
                             label: loc.t('idsTab'),
                           ),
+              NavigationDestination(
+                icon: const Icon(Icons.password_outlined),
+                selectedIcon: const Icon(Icons.password),
+                label: loc.t('passwordsTab'),
+              ),
                           NavigationDestination(
                             icon: const Icon(Icons.settings_outlined),
                             selectedIcon: const Icon(Icons.settings),
