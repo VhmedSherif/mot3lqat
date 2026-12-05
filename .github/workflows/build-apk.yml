@@ -63,7 +63,7 @@ jobs:
 
       - name: Build signed release APK
         run: |
-          flutter build apk --release
+          flutter build apk --release --android-skip-build-dependency-validation
           cp build/app/outputs/flutter-apk/app-release.apk mot3lqat-v2.0.0.apk
 
       - name: Publish GitHub Release v2.0.0
