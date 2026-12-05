@@ -24,7 +24,7 @@ dependencies:
   image_picker: ^1.1.2
   intl: any
 dependency_overrides:
-  win32: ^5.5.4
+  win32: 5.5.4
 
 dev_dependencies:
   flutter_test:
