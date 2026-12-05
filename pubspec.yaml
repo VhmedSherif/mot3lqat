@@ -23,6 +23,8 @@ dependencies:
   google_mlkit_text_recognition: ^0.14.0
   image_picker: ^1.1.2
   intl: any
+dependency_overrides:
+  win32: ^5.5.4
 
 dev_dependencies:
   flutter_test:
