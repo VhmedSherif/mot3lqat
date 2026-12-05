@@ -1,0 +1,30 @@
+name: Run Upgrade Scripts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Run upgrade scripts
+        run: |
+          python3 scripts/upgrade_part1.py
+          python3 scripts/upgrade_part2.py
+          python3 scripts/upgrade_part3.py
+      - name: Clean up temporary scripts and old files
+        run: |
+          rm -rf scripts lib/src lib/firebase_options.dart android/app/google-services.json ios/Runner/GoogleService-Info.plist ios/firebase_app_id_file.json
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply v2.0.0 upgrade scripts and clean up repository" || echo "No changes to commit"
+          git push origin master
