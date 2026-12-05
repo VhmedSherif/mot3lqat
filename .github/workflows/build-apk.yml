@@ -1,0 +1,78 @@
+name: Build & Release Mot3lqat APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build_and_release:
+    name: Analyze, Test, Build & Release v2.0.0
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run unit and widget tests
+        run: flutter test
+
+      - name: Generate release signing keystore
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'mot3lqat_v2_release_2026' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'mot3lqat_v2_release_2026' }}
+        run: |
+          keytool -genkey -v \
+            -keystore android/app/release-keystore.jks \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -alias mot3lqat \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -dname "CN=Mot3lqat, OU=Mobile, O=Mot3lqat, L=Alexandria, S=Alexandria, C=EG"
+
+          cat <<EOF > android/key.properties
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=mot3lqat
+          storeFile=release-keystore.jks
+          EOF
+
+      - name: Build signed release APK
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk mot3lqat-v2.0.0.apk
+
+      - name: Publish GitHub Release v2.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: Mot3lqat v2.0.0 — Zero-Knowledge Encrypted Vault
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            mot3lqat-v2.0.0.apk
